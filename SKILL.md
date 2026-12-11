@@ -65,16 +65,10 @@ no source.
    - Why this step exists: on a catalogue site the trust pages and the guides
      are the best-written part; the catalogue is the site. A gate that samples
      only the former cannot see the latter, and items 1-3 never look at it.
-   - What it does not rest on any more: it was added after smallwebapps.com
-     passed items 1 through 3 and was rejected, because its 48 tool pages
-     measured a median of 220 words on 2026-08-30. That measurement was the
-     depth check's, not the site's — the tool pages have no `<main>`, and the
-     check counted one paragraph block per page. Rebuilt from that day's source
-     and counted from each page's `<h1>` to the end of its FAQ, none of the 142
-     was below 300, and this script, run over the same rebuild as of
-     2026-10-19, puts none there either (median 559, lowest 402). The
-     correction is in Part 2 of `EXAMPLES.md`; that rejection
-     has no measured cause.
+   - History: it was added after smallwebapps.com passed items 1-3 and was
+     rejected. The 220-word median measured then was the depth check's error,
+     not the site's, and that rejection has no measured cause. Full account:
+     Part 2 of `EXAMPLES.md`.
 
 **Decision at pre-flight:**
 - **0 Blockers**: Proceed to the full requirement audit
