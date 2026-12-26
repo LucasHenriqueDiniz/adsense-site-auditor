@@ -1,6 +1,10 @@
 # AdSense Site Auditor
 
-A [Claude Code Skill](https://docs.claude.com/en/docs/claude-code/skills) that audits websites against Google's official AdSense eligibility requirements, with automated detection for thin content and duplicate pages, and dedicated rubrics for tool/utility sites and quiz/entertainment sites.
+A [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) that checks a website against Google's AdSense requirements before you apply, or after a rejection. Every requirement gets a verdict with the evidence for it, so you know what to fix.
+
+<img src=".github/pre-flight.webp" alt="A script checking an example site: the home and about pages pass, the contact page is unfinished, one link in the menu answers 404. Verdict: not ready" width="100%" />
+
+It installs [with one command](#install), and it cannot promise an approval: nobody outside Google can.
 
 Originally based on [yantoumu/adsense-site-auditor-skill](https://github.com/yantoumu/adsense-site-auditor-skill) (a Codex skill); rewritten for Claude Code with automation scripts, site-type rubrics, and additional audit modes.
 
@@ -108,50 +112,9 @@ the gate never sampled. See `TESTING.md` and Part 2 of `EXAMPLES.md`.
 The skill has no measured accuracy, and does not claim one. See `TESTING.md` for
 what would be needed to measure it.
 
-## Repository structure
+## How it is made
 
-```
-.
-├── README.md                         This file
-├── SKILL.md                          Skill entry point read by Claude Code
-├── USAGE.md                          All audit modes with example prompts
-├── EXAMPLES.md                       Fixture runs, and the one real outcome on record
-├── TESTING.md                        What is tested, what is not, how to measure it
-├── LICENSE                           MIT
-├── pyproject.toml                    Package metadata, pytest and ruff config
-│
-├── references/
-│   ├── adsense-requirements.md       The requirement list: IDs, decidability, severity, sources
-│   ├── tool-site-rubric.md           Quality checks for utility/calculator sites
-│   ├── quiz-site-rubric.md           Quality checks for quiz/entertainment sites
-│   └── usage-prompts.md              Copy-paste prompt templates
-│
-├── templates/
-│   └── task-output-template.md       Findings → Todoist/GitHub task format
-│
-├── adsense_checks/                   The only Python package. Every decision lives here.
-│   ├── status.py                     Ordered statuses; combination can only escalate
-│   ├── report.py                     Rendering, the tally, the verdict, the exit code
-│   ├── http.py                       Fetching as Mediapartners-Google, redirects, timing
-│   ├── crawl.py                      Breadth-first crawl; reachability, redirects, URL stability
-│   ├── robots.py                     robots.txt parsing and per-crawler rules
-│   ├── sitemap.py                    Sitemap discovery and parsing
-│   ├── completeness.py               Placeholders, trust pages, contact channels, navigation
-│   ├── text.py                       Main-content extraction and word counts
-│   └── duplicates.py                 Shingles and Jaccard similarity
-│
-├── scripts/                          Thin CLIs over the package; they decide nothing
-│   ├── README.md                     Script usage guide
-│   ├── crawl_site.py                 Crawl; reachability, redirect chains, URL stability
-│   ├── analyze_text_depth.py         Main-content word count per page
-│   ├── check_duplicates.py           Near-duplicates among the URLs you name
-│   ├── check_technical.py            robots.txt, sitemap, reachability, DNS/TLS/response time
-│   └── check_completeness.py         The pre-flight gate: placeholders, trust pages,
-│                                     contact channel, broken navigation
-│
-└── tests/                            Runs against a real local HTTP server, not a mock
-    └── ... one module per checked module, plus one per CLI
-```
+`SKILL.md` is what Claude reads. The requirements, with their sources, are in `references/`, and the checks are a Python package, `adsense_checks/`, with thin commands over it in `scripts/`. The tests run against a real local HTTP server.
 
 ## Why site-type rubrics
 
